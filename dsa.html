@@ -1,0 +1,705 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hestia Hotel — Luxury Dining & Orders</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0a0a0a; /* near-black */
+      --bg-2:#0f0f10; /* card */
+      --ink:#f5f5f5; /* text */
+      --muted:#b8b8b8; /* muted text */
+      --gold:#d4af37; /* luxury gold */
+      --soft-gold:#f5e6b3; /* soft tint */
+      --accent:#c5a13e; /* button hover */
+      --danger:#ef4444;
+      --radius:18px;
+      --shadow:0 18px 60px rgba(0,0,0,.5);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, sans-serif}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit}
+
+    /* ===== NAV ===== */
+    header{position:sticky;top:0;z-index:1000;background:rgba(10,10,10,.7);backdrop-filter:blur(10px);border-bottom:1px solid rgba(212,175,55,.25)}
+    .nav{max-width:1220px;margin:0 auto;display:flex;align-items:center;gap:16px;padding:14px 20px}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.6px}
+    .brand .crest{width:28px;height:28px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;font-size:14px;color:var(--gold)}
+    .nav a{padding:10px 14px;border-radius:999px;opacity:.88;transition:.2s}
+    .nav a:hover{background:rgba(212,175,55,.12);opacity:1}
+    .nav a.active{background:rgba(212,175,55,.2);opacity:1}
+    .spacer{flex:1}
+    .cta{background:linear-gradient(135deg,var(--gold),#ffefb0);color:#2b2100;font-weight:800;border-radius:999px;padding:10px 16px}
+
+    main{max-width:1220px;margin:0 auto;padding:0 20px}
+
+    /* ===== HERO (NEW) ===== */
+    .hero-wrap{position:relative;height:78vh;border-radius:22px;overflow:hidden;margin:24px 0;box-shadow:var(--shadow);border:1px solid rgba(212,175,55,.25)}
+    .hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=2000&auto=format&fit=crop') center/cover no-repeat;filter:brightness(.6)}
+    .hero-overlay{position:absolute;inset:0;background:linear-gradient(180deg, rgba(0,0,0,.35), rgba(0,0,0,.65))}
+    .hero-content{position:relative;height:100%;display:grid;place-items:center;text-align:center;padding:0 20px}
+    .hero-title{font-family:'Playfair Display', serif;font-weight:900;font-size:54px;letter-spacing:.6px;margin:0 0 10px;background:linear-gradient(180deg,#fff,var(--soft-gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .hero-tag{color:#eee;max-width:760px;margin:0 auto 20px;font-size:18px}
+    .hero-cta{display:inline-block;margin-top:6px;padding:12px 18px;border-radius:14px;border:1px solid var(--gold);color:#1b1400;background:linear-gradient(135deg,var(--gold),#f6e7ab);font-weight:900;box-shadow:0 10px 30px rgba(212,175,55,.25);transform:translateY(0);transition:transform .2s ease, box-shadow .2s ease}
+    .hero-cta:hover{transform:translateY(-2px);box-shadow:0 14px 40px rgba(212,175,55,.35)}
+
+    /* ===== INFO STRIP ===== */
+    .features{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0}
+    .feature{padding:14px;border-radius:16px;background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));border:1px solid rgba(212,175,55,.18);text-align:center}
+    .feature b{color:var(--soft-gold)}
+
+    /* ===== MENU + CART ===== */
+    .layout{display:grid;grid-template-columns:1fr 360px;gap:20px;margin:26px 0}
+    .categories{top:86px;align-self:start;padding:14px;border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.02));border:1px solid rgba(212,175,55,.18)}
+    .categories h4{margin:4px 8px 8px;font-size:14px;color:var(--muted)}
+    .cat-btn{display:block;width:100%;text-align:left;padding:10px 12px;border-radius:12px;border:1px solid rgba(212,175,55,.18);background:rgba(255,255,255,.02);margin:6px 0;cursor:pointer;color:var(--ink);transition:.2s}
+    .cat-btn.active,.cat-btn:hover{background:rgba(212,175,55,.18)}
+
+    .menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .card{border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.02));border:1px solid rgba(212,175,55,.18);box-shadow:var(--shadow)}
+    .pad{padding:16px}
+    .menu-card{overflow:hidden;display:flex;flex-direction:column}
+    .menu-img{width:100%;height:170px;object-fit:cover;display:block;filter:saturate(105%) contrast(102%)}
+    .menu-meta{display:flex;justify-content:space-between;align-items:center;gap:10px}
+    .price{color:var(--gold);font-weight:800}
+    .add-btn{padding:10px 12px;border-radius:10px;border:1px solid var(--gold);background:rgba(212,175,55,.12);color:var(--ink);cursor:pointer;font-weight:700}
+    .add-btn:hover{background:rgba(212,175,55,.22)}
+
+    .cart{position:sticky;top:86px;align-self:start}
+    .cart h3{margin:0 0 10px}
+    .cart-list{display:flex;flex-direction:column;gap:10px;max-height:440px;overflow:auto;padding-right:6px}
+    .cart-item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px;border-radius:12px;border:1px solid rgba(212,175,55,.18);background:rgba(255,255,255,.03)}
+    .qty{display:flex;align-items:center;gap:6px}
+    .qty button{width:28px;height:28px;border-radius:8px;border:1px solid rgba(212,175,55,.25);background:transparent;color:var(--ink);cursor:pointer}
+    .place-order{margin-top:10px;width:100%;padding:12px;border:none;border-radius:12px;font-weight:900;background:linear-gradient(135deg,var(--gold),#f6e7ab);color:#231a00;cursor:pointer}
+    .danger{margin-top:8px;width:100%;padding:10px;border-radius:12px;border:1px solid rgba(239,68,68,.35);background:rgba(239,68,68,.12);color:#fecaca;cursor:pointer}
+
+    /* ===== QUEUE PAGE ===== */
+    .queue-list{display:flex;flex-direction:column;gap:12px}
+    .order-card{padding:14px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid rgba(212,175,55,.18)}
+    .order-items{font-size:14px;color:var(--muted)}
+
+    /* ===== STATUS DASHBOARD ===== */
+    .status-columns{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .status-col{padding:14px;border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.02));border:1px solid rgba(212,175,55,.18);min-height:220px}
+    .badge{display:inline-block;padding:4px 10px;border-radius:999px;font-size:12px;border:1px solid rgba(212,175,55,.28);background:rgba(212,175,55,.12);color:var(--soft-gold)}
+    .order-pill{margin:8px 0;padding:10px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid rgba(212,175,55,.18);transition:transform .3s ease, opacity .3s ease}
+    .order-pill.active{outline:2px solid rgba(212,175,55,.7);box-shadow:0 0 0 4px rgba(212,175,55,.15)}
+    .fade-out{opacity:.4}
+    .slide-in{transform:translateY(-8px)}
+
+    /* ===== FOOTER ===== */
+    footer{margin-top:40px;padding:28px 0;border-top:1px solid rgba(212,175,55,.18);color:var(--muted);background:linear-gradient(180deg, rgba(0,0,0,.6), rgba(0,0,0,.4))}
+    .footer-wrap{max-width:1220px;margin:0 auto;padding:0 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width:1024px){
+      .menu-grid{grid-template-columns:repeat(2,1fr)}
+      .layout{grid-template-columns:1fr}
+      .cart{position:relative;top:auto}
+      .team-grid{grid-template-columns:repeat(3,1fr)!important}
+      .about-hero-wrap .hero-title{font-size:36px!important}
+    }
+    @media (max-width:840px){
+      .team-grid{grid-template-columns:repeat(2,1fr)!important}
+    }
+    @media (max-width:640px){
+      .menu-grid{grid-template-columns:1fr}
+      .hero-title{font-size:40px}
+      .features{grid-template-columns:repeat(2,1fr)}
+      .team-grid{grid-template-columns:1fr!important}
+      .about-hero-wrap{height:40vh!important}
+      .about-hero-wrap .hero-title{font-size:32px!important}
+      .status-columns{grid-template-columns:1fr!important}
+    }
+  </style>
+</head>
+<body>
+  <!-- NAV -->
+  <header>
+    <nav class="nav">
+      <div class="brand"><div class="crest">HH</div> <span style="font-family:'Playfair Display',serif;font-weight:800">Hestia Hotel</span></div>
+      <a href="#home" data-route class="active">Home</a>
+      <a href="#menu" data-route>Menu</a>
+      <a href="#queue" data-route>Order Queue</a>
+      <a href="#status" data-route>Order Status</a>
+      <a href="#about-us" data-route>About Us</a>
+      <div class="spacer"></div>
+      <a href="#menu" class="cta" data-route>Reserve & Order</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===== HOME (COMPLETELY NEW) ===== -->
+    <section id="home" class="route">
+      <div class="hero-wrap">
+        <div class="hero-bg" aria-hidden="true"></div>
+        <div class="hero-overlay" aria-hidden="true"></div>
+        <div class="hero-content">
+          <div>
+            <h1 class="hero-title">Experience Fine Dining, Effortlessly</h1>
+            <p class="hero-tag">Savor chef-crafted plates and curated beverages in a timeless setting. Explore our menu, place an order, and watch your request glide from <b>Pending</b> to <b>Cooking</b> to <b>Served</b> in real time.</p>
+            <a class="hero-cta" data-route href="#menu">View Signature Menu</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="features">
+        <div class="feature"><b>40+</b><div class="muted">Signature Dishes</div></div>
+        <div class="feature"><b>4</b><div class="muted">Premium Categories</div></div>
+        <div class="feature"><b>10s</b><div class="muted">Per Stage</div></div>
+        <div class="feature"><b>100%</b><div class="muted">Responsive</div></div>
+      </div>
+            <!-- ===== CATEGORIES SHOWCASE ===== -->
+      <div class="categories-showcase" style="margin:40px 0">
+        <h2 style="font-family:'Playfair Display',serif;color:var(--gold);text-align:center;margin-bottom:24px">
+          Explore Our Categories
+        </h2>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:20px">
+          <div class="card" style="overflow:hidden;position:relative">
+            <img src="https://images.unsplash.com/photo-1543353071-873f17a7a088?w=600&h=400&fit=crop" 
+                 alt="Starters" style="width:100%;height:220px;object-fit:cover;filter:brightness(.7)">
+            <div style="position:absolute;inset:0;display:grid;place-items:center;color:#fff;
+                        font-family:'Playfair Display',serif;font-size:22px;font-weight:700">
+              Starters
+            </div>
+          </div>
+          <div class="card" style="overflow:hidden;position:relative">
+            <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&h=400&fit=crop" 
+                 alt="Main Course" style="width:100%;height:220px;object-fit:cover;filter:brightness(.7)">
+            <div style="position:absolute;inset:0;display:grid;place-items:center;color:#fff;
+                        font-family:'Playfair Display',serif;font-size:22px;font-weight:700">
+              Main Course
+            </div>
+          </div>
+          <div class="card" style="overflow:hidden;position:relative">
+            <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?w=600&h=400&fit=crop" 
+                 alt="Desserts" style="width:100%;height:220px;object-fit:cover;filter:brightness(.7)">
+            <div style="position:absolute;inset:0;display:grid;place-items:center;color:#fff;
+                        font-family:'Playfair Display',serif;font-size:22px;font-weight:700">
+              Desserts
+            </div>
+          </div>
+          <div class="card" style="overflow:hidden;position:relative">
+            <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&h=400&fit=crop" 
+                 alt="Drinks" style="width:100%;height:220px;object-fit:cover;filter:brightness(.7)">
+            <div style="position:absolute;inset:0;display:grid;place-items:center;color:#fff;
+                        font-family:'Playfair Display',serif;font-size:22px;font-weight:700">
+              Drinks
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== GALLERY SECTION ===== -->
+      <div class="gallery-section" style="margin:40px 0">
+        <h2 style="font-family:'Playfair Display',serif;color:var(--gold);text-align:center;margin-bottom:24px">
+          A Glimpse of Hestia
+        </h2>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px">
+          <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?w=400&h=300&fit=crop" 
+               alt="Gallery 1" style="width:100%;height:220px;object-fit:cover;border-radius:14px">
+          <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=400&h=300&fit=crop" 
+               alt="Gallery 2" style="width:100%;height:220px;object-fit:cover;border-radius:14px">
+          <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400&h=300&fit=crop" 
+               alt="Gallery 3" style="width:100%;height:220px;object-fit:cover;border-radius:14px">
+          <img src="https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?w=400&h=300&fit=crop" 
+               alt="Gallery 4" style="width:100%;height:220px;object-fit:cover;border-radius:14px">
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ===== MENU + CART ===== -->
+    <section id="menu" class="route" style="display:none">
+      <div class="layout">
+        <div>
+          <aside class="categories card pad">
+            <h4>Categories</h4>
+            <button class="cat-btn active" data-category="Starters">Starters</button>
+            <button class="cat-btn" data-category="Main Course">Main Course</button>
+            <button class="cat-btn" data-category="Desserts">Desserts</button>
+            <button class="cat-btn" data-category="Drinks">Drinks</button>
+          </aside>
+
+          <h2 style="margin:14px 0 10px;font-family:'Playfair Display',serif">Menu</h2>
+          <div id="menuGrid" class="menu-grid"></div>
+        </div>
+
+        <!-- CART SIDEBAR -->
+        <aside class="cart card pad">
+          <h3 style="font-family:'Playfair Display',serif">Your Cart</h3>
+          <div class="cart-list" id="cartList"></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px">
+            <div class="muted">Items: <span id="cartCount">0</span></div>
+            <div>Total: <b id="cartTotal">₹0</b></div>
+          </div>
+          <button class="place-order" id="placeOrderBtn">Place Order</button>
+          <button id="clearCartBtn" class="danger">Clear Cart</button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===== ORDER QUEUE PAGE ===== -->
+    <section id="queue" class="route" style="display:none">
+      <div class="card pad">
+        <h2 style="margin-top:0;font-family:'Playfair Display',serif">Order Queue</h2>
+        <p class="muted">Newly placed orders appear here (FIFO). Processing moves them to the <b>Order Status</b> dashboard.</p>
+        <div id="queueList" class="queue-list"></div>
+      </div>
+    </section>
+
+   <!-- ===== ORDER STATUS DASHBOARD ===== -->
+    <section id="status" class="route" style="display:none">
+      <div class="card pad">
+        <h2 style="margin-top:0;font-family:'Playfair Display',serif">Order Status</h2>
+        <p class="muted">One order processes at a time, ~<b>10s</b> per stage. The active order is highlighted.</p>
+        <div class="status-columns">
+          <div class="status-col">
+            <div class="badge">Pending</div>
+            <div id="pendingCol"></div>
+          </div>
+          <div class="status-col">
+            <div class="badge">Cooking</div>
+            <div id="cookingCol"></div>
+          </div>
+          <div class="status-col">
+            <div class="badge">Served</div>
+            <div id="servedCol"></div>
+          </div>
+        </div>
+        <div style="margin-top:14px;display:flex;gap:10px">
+          <button id="startProcessing" class="cta" style="border:none">Start Processing</button>
+          <button id="stopProcessing" style="padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);color:var(--ink);cursor:pointer">Stop</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ABOUT US PAGE ===== -->
+    <section id="about-us" class="route" style="display:none">
+      <!-- Hero Banner -->
+      <div class="about-hero-wrap" style="position:relative;height:50vh;border-radius:22px;overflow:hidden;margin:24px 0;box-shadow:var(--shadow);border:1px solid rgba(212,175,55,.25)">
+        <div style="position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=2000&auto=format&fit=crop') center/cover no-repeat;filter:brightness(.4)"></div>
+        <div style="position:absolute;inset:0;background:linear-gradient(135deg, rgba(0,0,0,.6), rgba(212,175,55,.1))"></div>
+        <div style="position:relative;height:100%;display:grid;place-items:center;text-align:center;padding:0 20px">
+          <div>
+            <h1 style="font-family:'Playfair Display',serif;font-weight:900;font-size:48px;letter-spacing:.6px;margin:0 0 16px;background:linear-gradient(180deg,#fff,var(--soft-gold));-webkit-background-clip:text;background-clip:text;color:transparent">The Heart Behind Hestia</h1>
+            <p style="color:#eee;max-width:720px;margin:0 auto;font-size:18px;line-height:1.6">Where culinary artistry meets timeless hospitality. Every dish tells our story of passion, precision, and the pursuit of perfection.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Story Section -->
+      <div class="card pad" style="margin-bottom:32px">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center">
+          <div>
+            <h2 style="margin-top:0;font-family:'Playfair Display',serif;color:var(--gold)">Our Story</h2>
+            <p style="line-height:1.7;margin-bottom:16px">Founded in the heart of Mumbai, Hestia Hotel emerged from a simple dream: to create a dining sanctuary where every meal becomes a cherished memory. Named after the Greek goddess of hearth and home, we believe in the power of gathering around exceptional food.</p>
+            <p style="line-height:1.7;color:var(--muted)">For over a decade, we've been crafting experiences that transcend ordinary dining. Our commitment to sourcing the finest ingredients, combined with innovative culinary techniques and warm hospitality, has made us a beloved destination for food enthusiasts and casual diners alike.</p>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+            <div class="quality-card" style="padding:20px;border-radius:16px;background:linear-gradient(135deg,rgba(212,175,55,.08),rgba(212,175,55,.04));border:1px solid rgba(212,175,55,.15);text-align:center">
+              <div style="font-size:32px;margin-bottom:8px">🏆</div>
+              <h4 style="margin:0 0 8px;color:var(--gold);font-family:'Playfair Display',serif">Excellence</h4>
+              <p style="font-size:13px;color:var(--muted);margin:0">Award-winning cuisine that sets industry standards</p>
+            </div>
+            <div class="quality-card" style="padding:20px;border-radius:16px;background:linear-gradient(135deg,rgba(212,175,55,.08),rgba(212,175,55,.04));border:1px solid rgba(212,175,55,.15);text-align:center">
+              <div style="font-size:32px;margin-bottom:8px">🌱</div>
+              <h4 style="margin:0 0 8px;color:var(--gold);font-family:'Playfair Display',serif">Sustainability</h4>
+              <p style="font-size:13px;color:var(--muted);margin:0">Farm-to-table ingredients sourced responsibly</p>
+            </div>
+            <div class="quality-card" style="padding:20px;border-radius:16px;background:linear-gradient(135deg,rgba(212,175,55,.08),rgba(212,175,55,.04));border:1px solid rgba(212,175,55,.15);text-align:center">
+              <div style="font-size:32px;margin-bottom:8px">💡</div>
+              <h4 style="margin:0 0 8px;color:var(--gold);font-family:'Playfair Display',serif">Innovation</h4>
+              <p style="font-size:13px;color:var(--muted);margin:0">Modern techniques meet traditional flavors</p>
+            </div>
+            <div class="quality-card" style="padding:20px;border-radius:16px;background:linear-gradient(135deg,rgba(212,175,55,.08),rgba(212,175,55,.04));border:1px solid rgba(212,175,55,.15);text-align:center">
+              <div style="font-size:32px;margin-bottom:8px">❤️</div>
+              <h4 style="margin:0 0 8px;color:var(--gold);font-family:'Playfair Display',serif">Passion</h4>
+              <p style="font-size:13px;color:var(--muted);margin:0">Every dish crafted with love and dedication</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Values Section -->
+      <div class="card pad" style="margin-bottom:32px">
+        <h2 style="margin-top:0;font-family:'Playfair Display',serif;color:var(--gold);text-align:center">Our Core Values</h2>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:24px">
+          <div style="text-align:center;padding:24px">
+            <div style="width:80px;height:80px;margin:0 auto 16px;border-radius:50%;background:linear-gradient(135deg,var(--gold),#f6e7ab);display:grid;place-items:center;font-size:32px">🍽️</div>
+            <h3 style="margin:0 0 12px;font-family:'Playfair Display',serif;color:var(--gold)">Culinary Artistry</h3>
+            <p style="color:var(--muted);line-height:1.6;font-size:14px">We treat every dish as a canvas, where flavors, textures, and presentation come together to create edible masterpieces that delight all your senses.</p>
+          </div>
+          <div style="text-align:center;padding:24px">
+            <div style="width:80px;height:80px;margin:0 auto 16px;border-radius:50%;background:linear-gradient(135deg,var(--gold),#f6e7ab);display:grid;place-items:center;font-size:32px">🤝</div>
+            <h3 style="margin:0 0 12px;font-family:'Playfair Display',serif;color:var(--gold)">Genuine Hospitality</h3>
+            <p style="color:var(--muted);line-height:1.6;font-size:14px">Our warm, attentive service ensures every guest feels valued and cared for, creating an atmosphere of comfort and belonging.</p>
+          </div>
+          <div style="text-align:center;padding:24px">
+            <div style="width:80px;height:80px;margin:0 auto 16px;border-radius:50%;background:linear-gradient(135deg,var(--gold),#f6e7ab);display:grid;place-items:center;font-size:32px">⭐</div>
+            <h3 style="margin:0 0 12px;font-family:'Playfair Display',serif;color:var(--gold)">Uncompromising Quality</h3>
+            <p style="color:var(--muted);line-height:1.6;font-size:14px">From ingredient selection to final presentation, we maintain the highest standards in every aspect of our culinary journey.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Team Introduction -->
+      <div class="card pad" style="margin-bottom:32px">
+        <h2 style="margin-top:0;font-family:'Playfair Display',serif;color:var(--gold);text-align:center">Meet Our Culinary Masters</h2>
+        <p style="text-align:center;color:var(--muted);max-width:800px;margin:0 auto 32px;line-height:1.7">Behind every exceptional dining experience is a team of passionate professionals. Our culinary masters, service experts, and hospitality specialists work in harmony to create moments that linger in your memory long after the last bite.</p>
+        
+        <div class="team-grid" style="display:grid;grid-template-columns:repeat(5,1fr);gap:20px;margin-top:24px">
+          <!-- Executive Chef -->
+          <div class="team-card card">
+            <div class="team-image-wrap" style="height:240px;overflow:hidden;border-radius:12px 12px 0 0">
+              <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=400&h=300&fit=crop&crop=face" 
+                   alt="Executive Chef" 
+                   style="width:100%;height:100%;object-fit:cover;filter:grayscale(20%) brightness(1.1)">
+            </div>
+            <div class="pad">
+              <h3 style="margin:0 0 6px;font-family:'Playfair Display',serif;color:var(--gold)">Chef Arjun Mehta</h3>
+              <div class="badge" style="margin-bottom:12px">Executive Chef</div>
+              <p class="muted" style="line-height:1.6;font-size:14px">
+                With over 15 years of culinary excellence, Chef Arjun brings innovation to traditional Indian cuisine. 
+                His passion for farm-to-table ingredients and modern techniques has earned him recognition across the industry. 
+                He believes every dish tells a story of heritage and creativity.
+              </p>
+            </div>
+          </div>
+
+          <!-- Pastry Chef -->
+          <div class="team-card card">
+            <div class="team-image-wrap" style="height:240px;overflow:hidden;border-radius:12px 12px 0 0">
+              <img src="./anchal.jpeg" 
+                   alt="Pastry Chef" 
+                   style="width:100%;height:100%;object-fit:cover;filter:grayscale(20%) brightness(1.1)">
+            </div>
+            <div class="pad">
+              <h3 style="margin:0 0 6px;font-family:'Playfair Display',serif;color:var(--gold)">Chef Anchal Jain</h3>
+              <div class="badge" style="margin-bottom:12px">Head Pastry Chef</div>
+              <p class="muted" style="line-height:1.6;font-size:14px">
+                A maestro of sweet creations, Chef Priya transforms traditional desserts into contemporary masterpieces. 
+                Trained in French patisserie with an Indian heart, she crafts desserts that are both visually stunning and 
+                deeply satisfying. Her signature fusion desserts are guests' favorites.
+              </p>
+            </div>
+          </div>
+
+          <!-- Sommelier -->
+          <div class="team-card card">
+            <div class="team-image-wrap" style="height:240px;overflow:hidden;border-radius:12px 12px 0 0">
+              <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&h=300&fit=crop&crop=face" 
+                   alt="Sommelier" 
+                   style="width:100%;height:100%;object-fit:cover;filter:grayscale(20%) brightness(1.1)">
+            </div>
+            <div class="pad">
+              <h3 style="margin:0 0 6px;font-family:'Playfair Display',serif;color:var(--gold)">Vikram Singh</h3>
+              <div class="badge" style="margin-bottom:12px">Master Sommelier</div>
+              <p class="muted" style="line-height:1.6;font-size:14px">
+                Our beverage curator with an encyclopedic knowledge of wines, spirits, and craft cocktails. 
+                Vikram's expertise in pairing beverages with our cuisine elevates every dining experience. 
+                His curated selection includes rare vintages and innovative mocktails for every palate.
+              </p>
+            </div>
+          </div>
+
+          <!-- Restaurant Manager -->
+          <div class="team-card card">
+            <div class="team-image-wrap" style="height:240px;overflow:hidden;border-radius:12px 12px 0 0">
+              <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&h=300&fit=crop&crop=face" 
+                   alt="Restaurant Manager" 
+                   style="width:100%;height:100%;object-fit:cover;filter:grayscale(20%) brightness(1.1)">
+            </div>
+            <div class="pad">
+              <h3 style="margin:0 0 6px;font-family:'Playfair Display',serif;color:var(--gold)">Ananya Gupta</h3>
+              <div class="badge" style="margin-bottom:12px">Restaurant Manager</div>
+              <p class="muted" style="line-height:1.6;font-size:14px">
+                The orchestrator of seamless service experiences, Ananya ensures every guest feels like royalty. 
+                With her keen eye for detail and warm hospitality, she leads our front-of-house team with grace. 
+                Her commitment to excellence makes every visit memorable and special.
+              </p>
+            </div>
+          </div>
+
+          <!-- Head Waiter -->
+          <div class="team-card card">
+            <div class="team-image-wrap" style="height:240px;overflow:hidden;border-radius:12px 12px 0 0">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=300&fit=crop&crop=face" 
+                   alt="Head Waiter" 
+                   style="width:100%;height:100%;object-fit:cover;filter:grayscale(20%) brightness(1.1)">
+            </div>
+            <div class="pad">
+              <h3 style="margin:0 0 6px;font-family:'Playfair Display',serif;color:var(--gold)">Rahul Kumar</h3>
+              <div class="badge" style="margin-bottom:12px">Head of Service</div>
+              <p class="muted" style="line-height:1.6;font-size:14px">
+                A hospitality professional who treats every table as his personal guests. 
+                Rahul's knowledge of our menu is encyclopedic, and his recommendations are always spot-on. 
+                His friendly demeanor and attention to dietary preferences make him a favorite among regulars.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:32px;padding:20px;border-radius:16px;background:linear-gradient(135deg,rgba(212,175,55,.08),rgba(212,175,55,.04));border:1px solid rgba(212,175,55,.15)">
+          <h3 style="margin:0 0 12px;font-family:'Playfair Display',serif;color:var(--gold)">Our Philosophy</h3>
+          <p class="muted" style="line-height:1.7;margin:0">
+            At Hestia Hotel, we believe dining is more than just a meal—it's an experience that engages all the senses. 
+            Our team works in harmony to create moments of joy, bringing together the finest ingredients, impeccable service, 
+            and an atmosphere of warmth and luxury. Every dish is crafted with love, every service delivered with pride, 
+            and every guest treated as part of our extended family.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-wrap">
+      <div>© <span id="year"></span> Hestia Hotel • Luxury Dining</div>
+      <div class="muted">Built with Linked List (Cart) & Queue (Orders)</div>
+    </div>
+  </footer>
+
+  <script>
+    /**********************
+     * Data Models
+     **********************/
+    class ListNode { constructor(item){ this.item=item; this.next=null; } }
+    class LinkedList {
+      constructor(){ this.head=null; this.length=0; }
+      find(id){ let c=this.head; while(c){ if(c.item.id===id) return c; c=c.next; } return null; }
+      append(item){ const n=new ListNode(item); if(!this.head){ this.head=n; this.length++; return; } let c=this.head; while(c.next) c=c.next; c.next=n; this.length++; }
+      remove(id){ if(!this.head) return false; if(this.head.item.id===id){ this.head=this.head.next; this.length--; return true; } let p=this.head,c=this.head.next; while(c){ if(c.item.id===id){ p.next=c.next; this.length--; return true;} p=c;c=c.next;} return false; }
+      toArray(){ const a=[]; let c=this.head; while(c){ a.push(c.item); c=c.next; } return a; }
+      clear(){ this.head=null; this.length=0; }
+    }
+
+    class OrderQueue {
+      constructor(){ this.items=[]; }
+      enqueue(order){ this.items.push(order); renderQueue(); renderPending(); }
+      dequeue(){ const o=this.items.shift(); renderQueue(); renderPending(); return o; }
+      peek(){ return this.items[0]; }
+      isEmpty(){ return this.items.length===0; }
+      size(){ return this.items.length; }
+    }
+
+    /**********************
+     * App State with ONLINE IMAGES
+     **********************/
+    const MENU = [
+      // Starters
+      {id:'s1', name:'Paneer Tikka', price:200, cat:'Starters', img:'https://carveyourcraving.com/wp-content/uploads/2021/10/paneer-tikka-skewers-500x500.jpg'},
+      {id:'s2', name:'Hara Bhara Kabab', price:220, cat:'Starters', img:'https://www.indianhealthyrecipes.com/wp-content/uploads/2021/05/hara-bhara-kabab.jpg'},
+      {id:'s3', name:'Veg Spring Rolls', price:260, cat:'Starters', img:'https://www.cubesnjuliennes.com/wp-content/uploads/2021/01/Spring-Roll-Recipe.jpg'},
+      {id:'s4', name:'Stuffed Mushrooms', price:290, cat:'Starters', img:'https://www.momontimeout.com/wp-content/uploads/2021/09/stuffed-mushrooms-square.jpeg'},
+      {id:'s5', name:'Chilli Paneer (Dry)', price:210, cat:'Starters', img:'https://www.cookwithmanali.com/wp-content/uploads/2016/01/Chilli-Paneer-Restaurant-Style.jpg'},
+      {id:'s6', name:'Crispy Corn', price:250, cat:'Starters', img:'https://static.toiimg.com/photo/93714345.cms'},
+      {id:'s7', name:'Mini Veg Samosas', price:299, cat:'Starters', img:'https://tejafoods.com/cdn/shop/files/0715Samosa-1202134836_d53577c7-d2b9-4909-99dd-9d45e66cef16.png?v=1734031081'},
+      {id:'s8', name:'Cheese Balls', price:299, cat:'Starters', img:'https://www.cubesnjuliennes.com/wp-content/uploads/2020/05/Corn-Cheese-Balls.jpg'},
+      {id:'s9', name:'Aloo Tikki Chaat', price:299, cat:'Starters', img:'https://www.whiskaffair.com/wp-content/uploads/2019/12/Aloo-Tikki-Chaat-2-3.jpg'},
+      
+      // Main Course
+      {id:'m1', name:'Paneer Butter Masala', price:340, cat:'Main Course', img:'https://silkroadrecipes.com/wp-content/uploads/2021/12/Paneer-Butter-Masala-square.jpg'},
+      {id:'m2', name:'Vegetable Biryani', price:420, cat:'Main Course', img:'https://www.whiskaffair.com/wp-content/uploads/2020/08/Veg-Biryani-2-1-1200x1800.jpg'},
+      {id:'m3', name:'Dal Makhani', price:320, cat:'Main Course', img:'https://www.funfoodfrolic.com/wp-content/uploads/2023/04/Dal-Makhani-Blog.jpg'},
+      {id:'m4', name:'Chole Masala', price:380, cat:'Main Course', img:'https://www.cubesnjuliennes.com/wp-content/uploads/2019/09/Chana-Masala.jpg'},
+      {id:'m5', name:'Methi Malai Mutter', price:370, cat:'Main Course', img:'https://www.cookwithmanali.com/wp-content/uploads/2014/08/Best-Methi-Matar-Malai.jpg'},
+      {id:'m6', name:'Stuffed Capsicum', price:480, cat:'Main Course', img:'https://www.allrecipes.com/thmb/E3Fb_InQzzaBJwaP2W4nCn-nzDs=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/231514-vegetarian-mexican-inspired-stuffed-peppers-DDMFS-4x3-5be7a1f8b64d4465848ddb9a3aef4084.jpg'},
+      {id:'m7', name:'Vegetable Korma', price:450, cat:'Main Course', img:'https://www.indianhealthyrecipes.com/wp-content/uploads/2022/03/veg-kurma-vegetable-korma-recipe.jpg'},
+      {id:'m8', name:'Palak Paneer', price:380, cat:'Main Course', img:'https://www.indianveggiedelight.com/wp-content/uploads/2017/10/palak-paneer-recipe-featured.jpg'},
+      {id:'m9', name:'Jeera Aloo', price:300, cat:'Main Course', img:'https://www.cookwithmanali.com/wp-content/uploads/2015/09/Jeera-Aloo-Recipe-Indian.jpg'},
+
+      // Desserts
+      {id:'d1', name:'Gulab Jamun', price:160, cat:'Desserts', img:'https://www.indianhealthyrecipes.com/wp-content/uploads/2021/11/gulab-jamun.webp'},
+      {id:'d2', name:'Brownie with Ice Cream', price:200, cat:'Desserts', img:'https://bakewithshivesh.com/wp-content/uploads/2024/10/IMG_0684.jpg'},
+      {id:'d3', name:'Cheesecake', price:220, cat:'Desserts', img:'https://www.recipetineats.com/tachyon/2024/09/No-bake-cheesecake_8.jpg'},
+      {id:'d4', name:'Gajar ka Halwa', price:250, cat:'Desserts', img:'https://www.nestleprofessional.in/sites/default/files/2022-09/Gajar-Halwa_0.jpg'},
+      {id:'d5', name:'Phirni', price:150, cat:'Desserts', img:'https://www.indianhealthyrecipes.com/wp-content/uploads/2021/10/phirni-firni-recipe.jpg'},
+      {id:'d6', name:'Malpua', price:260, cat:'Desserts', img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTZRxH70ei0uVXVsXQnofVnqDezf14Z5p1GfA&s'},
+      {id:'d7', name:'Stawberry ice cream', price:150, cat:'Desserts', img:'https://www.allrecipes.com/thmb/pH8hoFfytcOT9XVK1DSmxv3L0OU=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/140877-easy-eggless-strawberry-ice-cream-ddmfs-3x4-1-092e4d11b59049c8b3843014ea3c57f2.jpg'},
+      {id:'d8', name:'Jalebi', price:200, cat:'Desserts', img:'https://sinfullyspicy.com/wp-content/uploads/2014/10/1200-by-1200-images-1.jpg'},
+      {id:'d9', name:'Rasgulla', price:190, cat:'Desserts', img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQtknw9jcOvvhEI6LT_KpWyCpnEz014yKhGzw&s'},
+
+      // Drinks
+      {id:'dr1', name:'Lime Soda', price:90, cat:'Drinks', img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTz7ySFUelBTa0gLURJ9Bep4aSq7bi362Wc6A&s'},
+      {id:'dr2', name:'Mojito', price:180, cat:'Drinks', img:'https://www.cruzanrum.com/sites/default/files/styles/original/public/2021-11/CZ_Batch_7_CocktailCard_1000x1000_Mojito_Static%20%281%29.png.webp?itok=IRCdLXGt'},
+      {id:'dr3', name:'Cold Coffee', price:160, cat:'Drinks', img:'https://images.ctfassets.net/v601h1fyjgba/6c6lYaPKSw8Vq0s6HWln04/b0f1289a4757d953d9ff77f28fc4aea3/Iced_Vanilla_Brownie_Coffee.jpg'},
+      {id:'dr4', name:'Masala Chaas', price:80, cat:'Drinks', img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRYK5RxFjo8Nnp-3wT4rEqkA9jMkbxiMjRmWg&s'},
+      {id:'dr5', name:'Aam Panna', price:120, cat:'Drinks', img:'https://j6e2i8c9.delivery.rocketcdn.me/wp-content/uploads/2015/05/aam-ka-panna-1.jpg'},
+      {id:'dr6', name:'Mango Lassi', price:100, cat:'Drinks', img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRlSlQ45vH_JReiUTNXyYvVMwW6Lb5G05fLRA&s'},
+      {id:'dr7', name:'Milkshake', price: 180, cat:'Drinks', img:'https://www.foodandwine.com/thmb/_rhSf9y1TCMtFUNlGuCqfADZ8q8=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/Black-and-White-Milkshake-FT-MAG-RECIPE-0325-c41193710f4944d6a19ecbd8498e6850.jpg'},
+      {id:'dr8', name:'Almond milk', price: 200, cat:'Drinks', img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRqnzR2iatM_Xip-HvDLb64sJC_cwolaOoFOg&s'},
+      {id:'dr9', name:'soft drink', price: 60, cat:'Drinks', img:'https://www.cannonlogistics.com.au/wp-content/uploads/2015/11/soft-drink-cans.jpg'},
+    ];
+
+    const cart = new LinkedList();
+    const orderQueue = new OrderQueue();
+
+    const els = {
+      routes: document.querySelectorAll('.route'),
+      navLinks: document.querySelectorAll('[data-route]'),
+      menuGrid: document.getElementById('menuGrid'),
+      catBtns: document.querySelectorAll('.cat-btn'),
+      cartList: document.getElementById('cartList'),
+      cartCount: document.getElementById('cartCount'),
+      cartTotal: document.getElementById('cartTotal'),
+      placeOrderBtn: document.getElementById('placeOrderBtn'),
+      clearCartBtn: document.getElementById('clearCartBtn'),
+      queueList: document.getElementById('queueList'),
+      pendingCol: document.getElementById('pendingCol'),
+      cookingCol: document.getElementById('cookingCol'),
+      servedCol: document.getElementById('servedCol'),
+      startProcessing: document.getElementById('startProcessing'),
+      stopProcessing: document.getElementById('stopProcessing'),
+    };
+
+    /**********************
+     * Routing & UI Helpers
+     **********************/
+    function setActiveRoute(){
+      const hash = location.hash || '#home';
+      els.navLinks.forEach(a=>a.classList.toggle('active', a.getAttribute('href')===hash));
+      els.routes.forEach(sec => sec.style.display = '#'+sec.id === hash ? '' : 'none');
+      if(hash==='#menu'){ renderMenu(currentCategory); renderCart(); }
+      if(hash==='#queue'){ renderQueue(); }
+      if(hash==='#status'){ renderPending(); }
+    }
+    window.addEventListener('hashchange', setActiveRoute);
+    els.navLinks.forEach(a=>a.addEventListener('click',()=>document.body.animate([{opacity:1},{opacity:.94},{opacity:1}],{duration:220})));
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    /**********************
+     * MENU (with images)
+     **********************/
+    let currentCategory='Starters';
+    function renderMenu(cat){
+      const filtered = MENU.filter(m=>m.cat===cat);
+      els.menuGrid.innerHTML = filtered.map(m=>`
+        <div class="menu-card card">
+          <img class="menu-img" src="${m.img}" alt="${m.name}">
+          <div class="pad" style="display:flex;flex-direction:column;gap:8px">
+            <div class="menu-meta">
+              <b style="font-family:'Playfair Display',serif">${m.name}</b>
+              <span class="price">₹${m.price}</span>
+            </div>
+            <button class="add-btn" onclick="addToCart('${m.id}')">Add to Order</button>
+          </div>
+        </div>`).join('');
+    }
+    els.catBtns.forEach(btn=>btn.addEventListener('click',()=>{ els.catBtns.forEach(b=>b.classList.remove('active')); btn.classList.add('active'); currentCategory=btn.dataset.category; renderMenu(currentCategory);}));
+
+    /**********************
+     * CART (LinkedList)
+     **********************/
+    function addToCart(id){
+      const item = MENU.find(m=>m.id===id); if(!item) return;
+      const node = cart.find(id);
+      if(node) node.item.qty += 1; else cart.append({id:item.id, name:item.name, price:item.price, qty:1});
+      renderCart();
+    }
+    function changeQty(id, delta){
+      const node = cart.find(id); if(!node) return;
+      node.item.qty += delta; if(node.item.qty<=0) cart.remove(id); renderCart();
+    }
+    function renderCart(){
+      const items = cart.toArray();
+      if(items.length===0){ els.cartList.innerHTML = `<div class=\"muted\">Your cart is empty.</div>`; }
+      else{
+        els.cartList.innerHTML = items.map(it=>{
+          const line = it.price * it.qty;
+          return `<div class=\"cart-item\">
+<div>
+<b style=\"font-family:'Playfair Display',serif\">${it.name}</b>
+<div class=\"muted\">₹${it.price} × ${it.qty} = <b>₹${line}</b></div>
+</div>
+<div class=\"qty\">
+<button onclick=\"changeQty('${it.id}', -1)\">-</button>
+<button onclick=\"changeQty('${it.id}', +1)\">+</button>
+</div>
+</div>`;
+        }).join('');
+      }
+      const count = items.reduce((a,b)=>a+b.qty,0);
+      const total = items.reduce((a,b)=>a+b.qty*b.price,0);
+      els.cartCount.textContent = count;
+      els.cartTotal.textContent = '₹'+total;
+    }
+    els.clearCartBtn.addEventListener('click',()=>{ cart.clear(); renderCart(); });
+
+    /**********************
+     * PLACE ORDER → QUEUE
+     **********************/
+    els.placeOrderBtn.addEventListener('click',()=>{
+      const items = cart.toArray(); if(items.length===0){ alert('Cart is empty!'); return; }
+      const order = { id:'O'+Date.now(), ts:new Date(), items: items.map(i=>({name:i.name, qty:i.qty, price:i.price})), total: items.reduce((a,b)=>a+b.qty*b.price,0), stage:'pending' };
+      orderQueue.enqueue(order); cart.clear(); renderCart(); location.hash='#queue';
+    });
+    function renderQueue(){
+      if(!els.queueList) return;
+      if(orderQueue.isEmpty()){ els.queueList.innerHTML = `<div class=\"muted\">No pending orders. Place one from the Menu page.</div>`; return; }
+      els.queueList.innerHTML = orderQueue.items.map((o,idx)=>{
+        const time = new Date(o.ts).toLocaleTimeString();
+        const items = o.items.map(i=>`${i.name} × ${i.qty}`).join(', ');
+        return `<div class=\"order-card\">
+<div style=\"display:flex;justify-content:space-between;align-items:center\">
+<b>#${o.id}</b>
+<span class=\"badge\">₹${o.total}</span>
+</div>
+<div class=\"order-items\">${items}</div>
+<div class=\"muted\">Placed at ${time} • Position ${idx+1}</div>
+</div>`
+      }).join('');
+    }
+
+    /**********************
+     * STATUS DASHBOARD
+     **********************/
+    let processing=false; let timers=[]; function clearTimers(){ timers.forEach(t=>clearTimeout(t)); timers=[]; }
+    function renderPending(){ if(!els.pendingCol) return; els.pendingCol.innerHTML = orderQueue.items.map(o=>orderPill(o)).join(''); }
+    function orderPill(o){ const list=o.items.map(i=>`${i.name} × ${i.qty}`).join(', '); return `<div id=\"pill-${o.id}\" class=\"order-pill${o.stage==='pending'?' active':''}\">
+<div style=\"display:flex;justify-content:space-between;align-items:center\">
+<b>#${o.id}</b>
+<span class=\"badge\">₹${o.total}</span>
+</div>
+<div class=\"muted\" style=\"font-size:12px\">${list}</div>
+</div>`; }
+    function setActivePill(id){ document.querySelectorAll('.order-pill').forEach(p=>p.classList.remove('active')); const el=document.getElementById('pill-'+id); if(el){ el.classList.add('active'); el.classList.add('slide-in'); setTimeout(()=>el.classList.remove('slide-in'),300);} }
+
+    function startProcessing(){ if(processing) return; processing=true; if(orderQueue.isEmpty()){ alert('No orders to process.'); processing=false; return; } step(); }
+    function step(){
+      if(!processing) return; if(orderQueue.isEmpty()){ processing=false; return; }
+      const order = orderQueue.dequeue(); order.stage='pending'; renderPending(); setActivePill(order.id);
+      timers.push(setTimeout(()=>{ order.stage='cooking'; const pill=document.getElementById('pill-'+order.id); if(pill) pill.remove(); els.cookingCol.insertAdjacentHTML('beforeend', orderPill(order)); setActivePill(order.id); },10000));
+      timers.push(setTimeout(()=>{ order.stage='served'; const pill=document.getElementById('pill-'+order.id); if(pill) pill.remove(); els.servedCol.insertAdjacentHTML('beforeend', orderPill(order)); setActivePill(order.id); },20000));
+      timers.push(setTimeout(()=>{ const pill=document.getElementById('pill-'+order.id); if(pill) pill.classList.add('fade-out'); timers.push(setTimeout(()=>{ if(pill) pill.remove(); },600)); if(orderQueue.isEmpty()){ processing=false; } else { step(); } },22000));
+    }
+
+    els.startProcessing.addEventListener('click', startProcessing);
+    els.stopProcessing && els.stopProcessing.addEventListener('click', ()=>{ processing=false; clearTimers(); });
+
+    /**********************
+     * Init
+     **********************/
+    function setFirstRoute(){ if(!location.hash) location.hash='#home'; setActiveRoute(); }
+    setFirstRoute();
+    renderMenu(currentCategory);
+    renderCart();
+  </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
